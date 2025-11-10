@@ -2,9 +2,9 @@
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
-    <title>合并图表展示</title>
+    <title>合并图表展示 - 交互版</title>
     <style>
-        body {
+             body {
             background-color: #e6e9eb; 
             padding: 20px;
             font-family: Arial, sans-serif;
@@ -86,11 +86,89 @@
             width: 400px;
             height: 600px;
         }
+
+        .chart1-container polyline {
+            transition: stroke-width 0.3s, stroke 0.3s;
+        }
+        .chart1-container polyline:hover {
+            stroke: red !important;
+            stroke-width: 3 !important;
+            cursor: pointer;
+        }
+
+        .hover-trigger {
+            cursor: pointer;
+        }
+        .hover-target {
+            transition: stroke-width 0.3s, stroke 0.3s;
+        }
+        .hover-highlight {
+            stroke: gold !important; 
+            stroke-width: 3 !important;
+        }
+
+        .rect-hover-target {
+            transition: fill-opacity 0.3s;
+            cursor: pointer;
+        }
+        .rect-hover-target:hover {
+            fill-opacity: 0.5 !important;
+        }
+        .path-hover-target {
+            transition: stroke-width 0.3s;
+            cursor: pointer;
+        }
+        .path-hover-target:hover {
+            stroke-width: 5 !important;
+        }
+
+        .venn-circle {
+            transition: stroke 0.3s, stroke-width 0.3s;
+            stroke: none; 
+            cursor: pointer;
+        }
+        .venn-circle:hover {
+            stroke: black;
+            stroke-width: 5;
+        }
+        .venn-trigger {
+            cursor: pointer;
+        }
+        .highlight-circle {
+            stroke: black !important;
+            stroke-width: 5 !important;
+        }
+
+        .bar-solid, .bar-dashed {
+            transition: stroke-width 0.3s;
+            cursor: pointer;
+        }
+        .value-label {
+            fill: black; 
+        }
+        .label-solid, .label-dashed {
+            transition: fill 0.3s;
+        }
+
+        .bar-solid:hover {
+            stroke-width: 4 !important;
+            stroke: black !important;
+        }
+        .bar-solid:hover + .label-solid { 
+            fill: #cc3333; 
+            font-weight: bold;
+        }
+
+        .bar-dashed:hover {
+            stroke-width: 4 !important;
+            stroke: black !important;
+        }
     </style>
 </head>
 <body>
 
 <div class="chart-section">
+    <h2>1</h2>
     <div class="chart1-container">
         <svg width="700" height="400" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
             <rect width="700" height="400" fill="white" stroke="lightgray" stroke-width="1"/>
@@ -123,9 +201,11 @@
             <text x="70" y="325" class="vector-label"><tspan>e</tspan><tspan baseline-shift="sub" font-size="0.7em">2</tspan><tspan baseline-shift="super" font-size="0.7em" dx="-0.4em" dy="-0.1em">β</tspan></text>
         </svg>
     </div>
+</div>
 
 ---
 <div class="chart-section">
+    <h2>3</h2>
     <svg class="chart3-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
         <rect width="500" height="500" fill="white" stroke="lightgray" stroke-width="1"/>
         <defs>
@@ -151,11 +231,11 @@
             fill="none" stroke="black" stroke-width="1.5"
         />
 
-        <rect x="290" y="190" width="20" height="20" fill="#3a5a9c" stroke="black" stroke-width="0.5"/>
-        <text x="315" y="210" class="chart3-label-text" font-size="14"><tspan>X</tspan></text>
+        <rect id="rect-x" x="290" y="190" width="20" height="20" fill="#3a5a9c" stroke="black" stroke-width="0.5" class="hover-target"/>
+        <text x="315" y="210" class="chart3-label-text hover-trigger" data-target="rect-x" font-size="14"><tspan>X</tspan></text>
 
-        <rect x="400" y="220" width="20" height="20" fill="#cc3333" stroke="black" stroke-width="0.5"/>
-        <text x="425" y="240" class="chart3-label-text" font-size="14"><tspan>X</tspan><tspan baseline-shift="super" font-size="0.7em" dx="-0.4em" dy="-0.1em">'</tspan></text>
+        <rect id="rect-xp" x="400" y="220" width="20" height="20" fill="#cc3333" stroke="black" stroke-width="0.5" class="hover-target"/>
+        <text x="425" y="240" class="chart3-label-text hover-trigger" data-target="rect-xp" font-size="14"><tspan>X</tspan><tspan baseline-shift="super" font-size="0.7em" dx="-0.4em" dy="-0.1em">'</tspan></text>
 
         <text x="300" y="80" class="chart3-label-text" font-size="14" font-style="normal">random start</text>
         <text x="320" y="280" class="chart3-label-text" fill="#006699" transform="rotate(-30, 320, 280)" font-size="12">covered space</text>
@@ -165,6 +245,7 @@
 
 ---
 <div class="chart-section">
+    <h2>5</h2>
     <div class="chart5-plots">
         <svg width="350" height="300" viewBox="0 0 350 300" xmlns="http://www.w3.org/2000/svg">
             <g transform="translate(50, 250)">
@@ -184,8 +265,8 @@
                 <line x1="0" y1="-50" x2="280" y2="-50" stroke="#4c004c" stroke-width="1" stroke-dasharray="3,3"/>
                 <text x="-40" y="-145" class="chart5-low-high-label">(High)</text>
                 <text x="-60" y="-135" class="chart5-p-label">p<tspan baseline-shift="sub" font-size="0.7em">2</tspan></text>
-                <rect x="50" y="-150" width="100" height="100" fill="#4c004c" fill-opacity="0.2" stroke="#4c004c" stroke-width="1" stroke-dasharray="3,3"/>
-                <rect x="200" y="-150" width="100" height="100" fill="none" stroke="#4c004c" stroke-width="2" stroke-dasharray="5,3"/>
+                <rect x="50" y="-150" width="100" height="100" fill="#4c004c" fill-opacity="0.2" stroke="#4c004c" stroke-width="1" stroke-dasharray="3,3" class="rect-hover-target"/>
+                <rect x="200" y="-150" width="100" height="100" fill="none" stroke="#4c004c" stroke-width="2" stroke-dasharray="5,3" class="rect-hover-target"/>
                 <line x1="155" y1="-100" x2="195" y2="-100" stroke="#4c004c" stroke-width="2"/>
                 <polygon points="195 -100, 185 -105, 185 -95" fill="#4c004c"/>
             </g>
@@ -204,21 +285,25 @@
                 <text x="-25" y="-200" class="chart5-tick-label">40</text>
                 <line x1="-5" y1="-100" x2="5" y2="-100" stroke="black" stroke-width="1"/>
                 <line x1="-5" y1="-200" x2="5" y2="-200" stroke="black" stroke-width="1"/>
-                <path d="M 10 -215 C 80 -210, 150 -200, 210 -180" fill="none" stroke="#a0cc99" stroke-width="2" stroke-dasharray="5,5"/>
-                <path d="M 10 -175 C 80 -170, 150 -160, 210 -130" fill="none" stroke="#4c9a33" stroke-width="3"/>
+                <path d="M 10 -215 C 80 -210, 150 -200, 210 -180" fill="none" stroke="#a0cc99" stroke-width="2" stroke-dasharray="5,5" class="path-hover-target"/>
+                <path d="M 10 -175 C 80 -170, 150 -160, 210 -130" fill="none" stroke="#4c9a33" stroke-width="3" class="path-hover-target"/>
             </g>
         </svg>
     </div>
+</div>
 
 ---
 <div class="chart-section">
+    <h2>7</h2>
 <svg width="700" height="450" viewBox="0 0 700 450" xmlns="http://www.w3.org/2000/svg">       
-        <circle id="delete-circle" cx="200" cy="270" r="150" fill="#a899c7" fill-opacity="0.65"/>  
-        <circle id="replace-circle" cx="380" cy="180" r="150" fill="#c7b8a8" fill-opacity="0.65"/>
-        <circle id="rewrite-circle" cx="550" cy="270" r="150" fill="#e8d789" fill-opacity="0.65"/>        
-        <text x="380" y="50" class="category-label">Replace</text>
-        <text x="50" y="280" class="category-label" text-anchor="start">Delete</text>
-        <text x="610" y="280" class="category-label" text-anchor="start">Rewrite</text>
+        <circle id="delete-circle" cx="200" cy="270" r="150" fill="#a899c7" fill-opacity="0.65" class="venn-circle"/>  
+        <circle id="replace-circle" cx="380" cy="180" r="150" fill="#c7b8a8" fill-opacity="0.65" class="venn-circle"/>
+        <circle id="rewrite-circle" cx="550" cy="270" r="150" fill="#e8d789" fill-opacity="0.65" class="venn-circle"/>        
+        
+        <text x="380" y="50" class="category-label venn-trigger" data-target-id="replace-circle">Replace</text>
+        <text x="50" y="280" class="category-label venn-trigger" text-anchor="start" data-target-id="delete-circle">Delete</text>
+        <text x="610" y="280" class="category-label venn-trigger" text-anchor="start" data-target-id="rewrite-circle">Rewrite</text>
+
         <text x="130" y="320" class="area-label">I</text>
         <text x="380" y="120" class="area-label">II</text>
         <text x="590" y="320" class="area-label">III</text>
@@ -231,6 +316,7 @@
 
 ---
 <div class="chart-section">
+    <h2>9</h2>
     <div class="chart-container">
     <svg width="600" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">      
         <g id="chart-area" transform="translate(100, 50)">
@@ -244,30 +330,79 @@
                 <text x="200" y="0" class="axis-label" text-anchor="middle">RoBERTa</text>
                 <text x="333" y="0" class="axis-label" text-anchor="middle">BART</text>
             </g>
-            <g transform="translate(66, 300)">
-                <rect x="-35" y="-223.2" width="40" height="223.2" fill="#e6c87a" stroke="#888888" stroke-width="2"/>
-                <text x="-15" y="-235.2" class="value-label">74.4</text>
-                <rect x="15" y="-194.4" width="40" height="194.4" fill="none" stroke="#e6c87a" stroke-width="2" stroke-dasharray="5, 3"/>
-                <text x="35" y="-206.4" class="value-label">64.8</text>
+            
+            <g class="bar-group" transform="translate(66, 300)">
+                <rect x="-35" y="-223.2" width="40" height="223.2" fill="#e6c87a" stroke="#888888" stroke-width="2" class="bar-solid"/>
+                <text x="-15" y="-235.2" class="value-label label-solid">74.4</text>
+                <rect x="15" y="-194.4" width="40" height="194.4" fill="none" stroke="#e6c87a" stroke-width="2" stroke-dasharray="5, 3" class="bar-dashed" data-target-label=".label-dashed-bert"/>
+                <text x="35" y="-206.4" class="value-label label-dashed label-dashed-bert">64.8</text>
             </g>
-            <g transform="translate(200, 300)">
-                <rect x="-35" y="-245.7" width="40" height="245.7" fill="#e6c87a" stroke="#888888" stroke-width="2"/>
-                <text x="-15" y="-257.7" class="value-label">81.9</text>
-                <rect x="15" y="-196.5" width="40" height="196.5" fill="none" stroke="#e6c87a" stroke-width="2" stroke-dasharray="5, 3"/>
-                <text x="35" y="-208.5" class="value-label">65.5</text>
+            
+            <g class="bar-group" transform="translate(200, 300)">
+                <rect x="-35" y="-245.7" width="40" height="245.7" fill="#e6c87a" stroke="#888888" stroke-width="2" class="bar-solid"/>
+                <text x="-15" y="-257.7" class="value-label label-solid">81.9</text>
+                <rect x="15" y="-196.5" width="40" height="196.5" fill="none" stroke="#e6c87a" stroke-width="2" stroke-dasharray="5, 3" class="bar-dashed" data-target-label=".label-dashed-roberta"/>
+                <text x="35" y="-208.5" class="value-label label-dashed label-dashed-roberta">65.5</text>
             </g>
-            <g transform="translate(333, 300)">
-                <rect x="-35" y="-219.3" width="40" height="219.3" fill="#e6c87a" stroke="#888888" stroke-width="2"/>
-                <text x="-15" y="-231.3" class="value-label">73.1</text>
-                <rect x="15" y="-190.5" width="40" height="190.5" fill="none" stroke="#e6c87a" stroke-width="2" stroke-dasharray="5, 3"/>
-                <text x="35" y="-202.5" class="value-label">63.5</text>
+            
+            <g class="bar-group" transform="translate(333, 300)">
+                <rect x="-35" y="-219.3" width="40" height="219.3" fill="#e6c87a" stroke="#888888" stroke-width="2" class="bar-solid"/>
+                <text x="-15" y="-231.3" class="value-label label-solid">73.1</text>
+                <rect x="15" y="-190.5" width="40" height="190.5" fill="none" stroke="#e6c87a" stroke-width="2" stroke-dasharray="5, 3" class="bar-dashed" data-target-label=".label-dashed-bart"/>
+                <text x="35" y="-202.5" class="value-label label-dashed label-dashed-bart">63.5</text>
             </g>
+            
             <line x1="0" y1="0" x2="400" y2="0" stroke="#888888" stroke-width="4"/>
             <line x1="0" y1="0" x2="0" y2="300" stroke="#888888" stroke-width="4"/>
-
         </g>
     </svg>
 </div>
 
 </body>
+<script>
+    document.querySelectorAll('.chart3-svg .hover-trigger').forEach(label => {
+        const targetId = label.getAttribute('data-target');
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+            label.addEventListener('mouseenter', () => {
+                targetElement.classList.add('hover-highlight');
+            });
+            label.addEventListener('mouseleave', () => {
+                targetElement.classList.remove('hover-highlight');
+            });
+        }
+    });
+    document.querySelectorAll('.chart-section svg .venn-trigger').forEach(trigger => {
+        const targetId = trigger.getAttribute('data-target-id');
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+            trigger.addEventListener('mouseenter', () => {
+                targetElement.classList.add('highlight-circle');
+            });
+            trigger.addEventListener('mouseleave', () => {
+                targetElement.classList.remove('highlight-circle');
+            });
+        }
+    });
+    document.querySelectorAll('.bar-dashed').forEach(bar => {
+        const targetLabelSelector = bar.getAttribute('data-target-label');
+        if (!targetLabelSelector) return;
+        
+        const barGroup = bar.closest('.bar-group');
+        const targetLabel = barGroup ? barGroup.querySelector(targetLabelSelector) : null;
+        
+        if (targetLabel) {
+            bar.addEventListener('mouseenter', () => {
+                targetLabel.style.fill = '#cc3333';
+                targetLabel.style.fontWeight = 'bold';
+            });
+            bar.addEventListener('mouseleave', () => {
+                targetLabel.style.fill = ''; // 恢复默认
+                targetLabel.style.fontWeight = 'normal'; 
+            });
+        }
+    });
+</script>
 </html>
